@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-07-14",
+    "type": "new",
+    "title": "Auto-Zoom (Screen Studio-style)",
+    "description": "New Auto-Zoom button in the Transform tab (and an applyAutoZoom AI tool) generates spring-animated scale + position keyframes for a Screen Studio-style camera zoom. Powered by the vendored screen-studio-effects physics library; drives the existing keyframe/transform pipeline with no shader changes and is fully undoable.",
+    "section": "Transform"
+  },
+  {
     "date": "2026-03-13",
     "type": "new",
     "title": "Stacked Alpha Video Export",

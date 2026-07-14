@@ -3,7 +3,11 @@ import { useCallback } from 'react';
 import { useTimelineStore } from '../../../stores/timeline';
 import { useMediaStore } from '../../../stores/mediaStore';
 import { startBatch, endBatch } from '../../../stores/historyStore';
+import { applyAutoZoomToClip } from '../../../services/autoZoom';
+import { Logger } from '../../../services/logger';
 import type { BlendMode, AnimatableProperty } from '../../../types';
+
+const log = Logger.create('TransformTab');
 import {
   KeyframeToggle,
   ScaleKeyframeToggle,
@@ -167,8 +171,18 @@ export function TransformTab({ clipId, transform, speed = 1 }: TransformTabProps
         </div>
       </div>
 
-      {/* Reset */}
+      {/* Actions */}
       <div className="properties-actions">
+        <button
+          className="btn btn-sm"
+          title="Add a Screen Studio-style spring-animated zoom across this clip (creates scale + position keyframes)"
+          onClick={() => {
+            const result = applyAutoZoomToClip(clipId, { amount: 2, preset: 'focused' });
+            if (!result.success) {
+              log.warn('Auto-zoom failed', result.error);
+            }
+          }}
+        >Auto-Zoom</button>
         <button className="btn btn-sm" onClick={() => {
           updateClipTransform(clipId, {
             opacity: 1, blendMode: 'normal',

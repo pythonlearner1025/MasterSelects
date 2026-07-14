@@ -21,6 +21,8 @@ export const MODIFYING_TOOLS = new Set([
   'setTransform', 'addEffect', 'removeEffect', 'updateEffect',
   // Keyframes
   'addKeyframe', 'removeKeyframe',
+  // Auto-zoom
+  'applyAutoZoom',
   // Speed & Playback
   'setClipSpeed',
   // Markers
