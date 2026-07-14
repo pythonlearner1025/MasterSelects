@@ -119,6 +119,8 @@ import {
   handleGetStatsHistory,
 } from './stats';
 
+import { handleApplyAutoZoom } from './autoZoom';
+
 // Handler registry - maps tool names to handler functions
 const timelineHandlers: Record<string, (args: Record<string, unknown>, store: ReturnType<typeof useTimelineStore.getState>) => Promise<ToolResult>> = {
   getTimelineState: handleGetTimelineState,
@@ -199,6 +201,7 @@ const selfContainedHandlers: Record<string, (args: Record<string, unknown>) => P
   addClipSegment: handleAddClipSegment,
   listEffects: handleListEffects,
   removeKeyframe: handleRemoveKeyframe,
+  applyAutoZoom: handleApplyAutoZoom,
   undo: handleUndo,
   redo: handleRedo,
   // Stats

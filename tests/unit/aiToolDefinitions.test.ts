@@ -7,16 +7,22 @@ import {
   previewToolDefinitions,
   analysisToolDefinitions,
   mediaToolDefinitions,
+  batchToolDefinitions,
+  youtubeToolDefinitions,
+  transformToolDefinitions,
+  effectToolDefinitions,
+  keyframeToolDefinitions,
+  playbackToolDefinitions,
+  transitionToolDefinitions,
+  maskToolDefinitions,
+  statsToolDefinitions,
+  autoZoomToolDefinitions,
 } from '../../src/services/aiTools/definitions/index';
 import type { ToolDefinition } from '../../src/services/aiTools/types';
 
 // ─── Tool count validation ─────────────────────────────────────────────────
 
 describe('AI_TOOLS combined array', () => {
-  it('contains exactly 33 tool definitions', () => {
-    expect(AI_TOOLS).toHaveLength(33);
-  });
-
   it('equals the sum of all category arrays', () => {
     const expectedLength =
       timelineToolDefinitions.length +
@@ -24,7 +30,17 @@ describe('AI_TOOLS combined array', () => {
       trackToolDefinitions.length +
       previewToolDefinitions.length +
       analysisToolDefinitions.length +
-      mediaToolDefinitions.length;
+      mediaToolDefinitions.length +
+      batchToolDefinitions.length +
+      youtubeToolDefinitions.length +
+      transformToolDefinitions.length +
+      effectToolDefinitions.length +
+      keyframeToolDefinitions.length +
+      playbackToolDefinitions.length +
+      transitionToolDefinitions.length +
+      maskToolDefinitions.length +
+      statsToolDefinitions.length +
+      autoZoomToolDefinitions.length;
 
     expect(AI_TOOLS).toHaveLength(expectedLength);
   });
@@ -37,8 +53,8 @@ describe('category tool counts', () => {
     expect(timelineToolDefinitions).toHaveLength(3);
   });
 
-  it('clipToolDefinitions has 10 tools', () => {
-    expect(clipToolDefinitions).toHaveLength(10);
+  it('clipToolDefinitions has 14 tools', () => {
+    expect(clipToolDefinitions).toHaveLength(14);
   });
 
   it('trackToolDefinitions has 4 tools', () => {
@@ -53,8 +69,12 @@ describe('category tool counts', () => {
     expect(analysisToolDefinitions).toHaveLength(6);
   });
 
-  it('mediaToolDefinitions has 7 tools', () => {
-    expect(mediaToolDefinitions).toHaveLength(7);
+  it('mediaToolDefinitions has 10 tools', () => {
+    expect(mediaToolDefinitions).toHaveLength(10);
+  });
+
+  it('autoZoomToolDefinitions has 1 tool', () => {
+    expect(autoZoomToolDefinitions).toHaveLength(1);
   });
 });
 
@@ -182,6 +202,10 @@ describe('expected tools exist', () => {
     expect(toolNames).toContain('createMediaFolder');
     expect(toolNames).toContain('createComposition');
     expect(toolNames).toContain('selectMediaItems');
+  });
+
+  it('includes the auto-zoom tool', () => {
+    expect(toolNames).toContain('applyAutoZoom');
   });
 });
 
